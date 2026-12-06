@@ -12,10 +12,13 @@
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "os": "^0.1.2"
+    "drizzle-orm": "^0.45.4",
+    "os": "^0.1.2",
+    "postgres": "^4.2.0"
   }
 }
