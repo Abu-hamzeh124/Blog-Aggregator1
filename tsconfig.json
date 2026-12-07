@@ -1,12 +1,11 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
+    "paths": {"*": ["./*"]},
     "target": "esnext",
     "module": "esnext",
     "rootDir": "./src",
     "outDir": "./dist",
     "strict": true,
-    "moduleResolution": "Node",
     "ignoreDeprecations": "6.0",
     "esModuleInterop": true,
     "skipLibCheck": true,
