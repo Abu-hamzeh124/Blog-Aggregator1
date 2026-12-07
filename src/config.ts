@@ -20,16 +20,14 @@ function writeConfig(cfg: Config): void {
 }
 
 function validateConfig(rawConfig: any): Config {
-  if (!rawConfig || typeof rawConfig.db_url !== "string") {
+  if (!rawConfig || typeof rawConfig.db_url !== "string")
     throw new Error("Invalid Config: db_url is required");
-  }
 
   if (
     rawConfig.current_user_name !== undefined &&
     typeof rawConfig.current_user_name !== "string"
-  ) {
+  )
     throw new Error("Invalid Config: current_user_name must be a string");
-  }
 
   return {
     dbUrl: rawConfig.db_url,

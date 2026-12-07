@@ -1,17 +1,31 @@
-import { exit } from "process";
-import { commandsRegistry, runCommand } from "./cfgCmd";
+import { commandsRegistry, registerCommand, runCommand } from "./cfgCmd";
+import { handlerLogin, handlerRegister } from "./lib/commands/users";
 
 async function main() {
-  const cmd = process.argv.slice(2);
-  if (cmd.length < 1) {
-    console.log("No command is given");
-    exit(1);
+  const args = process.argv.slice(2);
+
+  if (args.length < 1) {
+    console.log("usage: cli <command> [args...]");
+    process.exit(1);
   }
 
-  const cmdName = cmd[0];
-  const arg = cmd.slice(1);
+  const cmdName = args[0];
+  const cmdArgs = args.slice(1);
 
-  runCommand(commandsRegistry, cmdName, ...arg);
+  registerCommand(commandsRegistry, "login", handlerLogin);
+  registerCommand(commandsRegistry, "register", handlerRegister);
+
+  try {
+    await runCommand(commandsRegistry, cmdName, ...cmdArgs);
+  } catch (err) {
+    if (err instanceof Error) {
+      console.error(`Error running command ${cmdName}: ${err.message}`);
+    } else {
+      console.error(`Error running command ${cmdName}: ${err}`);
+    }
+    process.exit(1);
+  }
+  process.exit(0);
 }
 
-await main();
+main();
