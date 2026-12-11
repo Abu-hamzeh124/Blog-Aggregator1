@@ -8,6 +8,13 @@
       "when": 1796661641208,
       "tag": "0000_warm_skreet",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797005713603,
+      "tag": "0001_worthless_oracle",
+      "breakpoints": true
     }
   ]
 }

@@ -5,7 +5,7 @@ import {
   deleteUsers,
   getUser,
   getUsers,
-} from "../schema/queries/users";
+} from "../db/queries/users";
 
 export async function handlerLogin(cmdName: string, name: string) {
   const user = await getUser(name);

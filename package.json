@@ -5,7 +5,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "tsx ./src/index.ts"
+    "start": "tsx ./src/index.ts",
+    "migrate": "npx drizzle-kit generate \n npx drizzle-kit migrate"
   },
   "keywords": [],
   "author": "",
