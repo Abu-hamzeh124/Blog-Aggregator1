@@ -3,6 +3,7 @@ import { getUser, getUserById } from "../db/queries/users";
 import { readConfig } from "src/config";
 import { createFeed, getFeeds } from "../db/queries/feed";
 import { Feed, User } from "../db/schema";
+import { createFeedFollow } from "../db/queries/follow";
 
 export type RSSFeed = {
   channel: {
@@ -84,6 +85,12 @@ export async function handlerAddFeed(
   const feed = await createFeed(name, url, user.id);
   if (!feed) throw new Error("Couldn't create feed");
 
+  const follow = await createFeedFollow(user.id, feed.id);
+  if (!follow)
+    throw new Error("Already followed or something happened idk and idc");
+
+  console.log(`userName: ${user.name}`);
+  console.log(`feedName: ${feed.name}`);
   printFeed(feed, user);
 }
 

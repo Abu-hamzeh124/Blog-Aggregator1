@@ -15,6 +15,13 @@
       "when": 1797005713603,
       "tag": "0001_worthless_oracle",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797009258766,
+      "tag": "0002_boring_blockbuster",
+      "breakpoints": true
     }
   ]
 }

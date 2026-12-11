@@ -5,6 +5,7 @@ import {
   handlerUsers,
 } from "./lib/commands/users";
 import { handlerAddFeed, handlerAgg, handlerFeeds } from "./lib/commands/feed";
+import { handlerFollow, handlerFollowing } from "./lib/commands/follow";
 
 export type CommandHandler = (
   cmdName: string,
@@ -20,6 +21,8 @@ export const commandsRegistry: CommandsRegistry = {
   agg: handlerAgg,
   addfeed: handlerAddFeed,
   feeds: handlerFeeds,
+  follow: handlerFollow,
+  following: handlerFollowing,
 };
 
 export function registerCommand(
