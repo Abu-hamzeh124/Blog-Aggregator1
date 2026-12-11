@@ -1,7 +1,7 @@
 import { XMLParser } from "node_modules/fast-xml-parser/src/fxp";
-import { getUser } from "../db/queries/users";
+import { getUser, getUserById } from "../db/queries/users";
 import { readConfig } from "src/config";
-import { createFeed } from "../db/queries/feed";
+import { createFeed, getFeeds } from "../db/queries/feed";
 import { Feed, User } from "../db/schema";
 
 export type RSSFeed = {
@@ -19,6 +19,11 @@ export type RSSItem = {
   description: string;
   pubDate: string;
 };
+
+function printFeed(feed: Feed, user: User) {
+  console.log(JSON.stringify(feed));
+  console.log(JSON.stringify(user));
+}
 
 export async function fetchFeed(feedUrl: string) {
   const feedString = await (
@@ -82,7 +87,18 @@ export async function handlerAddFeed(
   printFeed(feed, user);
 }
 
-function printFeed(feed: Feed, user: User) {
-  console.log(JSON.stringify(feed));
-  console.log(JSON.stringify(user));
+export async function handlerFeeds(cmdName: string) {
+  const feeds = await getFeeds();
+  if (!feeds) throw new Error("Couldn't get feeds");
+
+  let feedNum = 0;
+  for (let feed of feeds) {
+    feedNum++;
+    const userName = (await getUserById(feed.userId))?.name;
+
+    console.log(`Feed(${feedNum})`);
+    console.log(`Name: ${feed.name}`);
+    console.log(`URL: ${feed.url}`);
+    console.log(`UserName: ${userName}`);
+  }
 }
