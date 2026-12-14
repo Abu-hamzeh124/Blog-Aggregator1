@@ -1,7 +1,11 @@
 import { readConfig } from "src/config";
 import { getUser } from "../db/queries/users";
 import { getFeedByUrl } from "../db/queries/feed";
-import { createFeedFollow, getFeedFollowsForUser } from "../db/queries/follow";
+import {
+  createFeedFollow,
+  deleteFollow,
+  getFeedFollowsForUser,
+} from "../db/queries/follow";
 
 export async function handlerFollow(cmdName: string, url: string) {
   const userName = readConfig().currentUserName;
@@ -38,4 +42,20 @@ export async function handlerFollowing(cmdName: string) {
     feedNum++;
     console.log(`feed(${feedNum}): ${follow.feedName}`);
   }
+}
+
+export async function handlerUnfollow(cmdName: string, url: string) {
+  const feed = await getFeedByUrl(url);
+  if (!feed) throw new Error("The url is invalid");
+
+  const userName = readConfig().currentUserName;
+  if (!userName) throw new Error("You need to be logged in to unfollow");
+
+  const user = await getUser(userName);
+  if (!user) throw new Error("Invalid User");
+
+  const follow = await deleteFollow(user.id, feed.id);
+  if (!follow) throw new Error("You aren't followed to this feed");
+
+  console.log(`unfollowed from ${feed.name} successfully`);
 }
