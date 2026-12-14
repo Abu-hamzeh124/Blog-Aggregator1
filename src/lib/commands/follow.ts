@@ -1,6 +1,6 @@
 import { readConfig } from "src/config";
 import { getUser } from "../db/queries/users";
-import { createFeed, getFeedByUrl } from "../db/queries/feed";
+import { getFeedByUrl } from "../db/queries/feed";
 import { createFeedFollow, getFeedFollowsForUser } from "../db/queries/follow";
 
 export async function handlerFollow(cmdName: string, url: string) {
