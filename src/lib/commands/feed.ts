@@ -1,9 +1,14 @@
 import { XMLParser } from "node_modules/fast-xml-parser/src/fxp";
 import { getUser, getUserById } from "../db/queries/users";
 import { readConfig } from "src/config";
-import { createFeed, getFeeds } from "../db/queries/feed";
+import {
+  createFeed,
+  getFeed,
+  getFeeds,
+  getFeedsForUser,
+} from "../db/queries/feed";
 import { Feed, User } from "../db/schema";
-import { createFeedFollow } from "../db/queries/follow";
+import { createFeedFollow, getFeedFollowsForUser } from "../db/queries/follow";
 
 export type RSSFeed = {
   channel: {
@@ -65,10 +70,17 @@ export async function fetchFeed(feedUrl: string) {
   return rssFeed;
 }
 
-export async function handlerAgg(cmdName: string) {
-  const rssFeed = await fetchFeed("https://www.wagslane.dev/index.xml");
+export async function getNextFeedToFetch() {
+  const userName = readConfig().currentUserName;
+  if (!userName) throw new Error("Login first");
 
-  console.log(JSON.stringify(rssFeed));
+  const user = await getUser(userName);
+  if (!user) throw new Error("Invalid user");
+
+  const feeds = await getFeedsForUser(user.id);
+  if (!feeds) throw new Error("Query error");
+
+  return feeds[0];
 }
 
 export async function handlerAddFeed(

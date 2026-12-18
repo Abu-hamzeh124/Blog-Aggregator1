@@ -4,13 +4,13 @@ import {
   handlerReset,
   handlerUsers,
 } from "./lib/commands/users";
-import { handlerAddFeed, handlerAgg, handlerFeeds } from "./lib/commands/feed";
+import { handlerAddFeed, handlerFeeds } from "./lib/commands/feed";
 import {
   handlerFollow,
   handlerFollowing,
   handlerUnfollow,
 } from "./lib/commands/follow";
-import { User } from "./lib/db/schema";
+import { handlerAgg } from "./lib/commands/agg";
 
 export type CommandHandler = (
   cmdName: string,

@@ -22,6 +22,13 @@
       "when": 1797009258766,
       "tag": "0002_boring_blockbuster",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797620430610,
+      "tag": "0003_chubby_praxagora",
+      "breakpoints": true
     }
   ]
 }

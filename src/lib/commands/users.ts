@@ -1,4 +1,3 @@
-import { exit } from "process";
 import { readConfig, setUser } from "src/config";
 import {
   createUser,
